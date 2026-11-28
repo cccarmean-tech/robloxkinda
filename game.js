@@ -287,6 +287,16 @@ function updateViewUI() {
   viewHint.textContent=firstPerson?'FIRST PERSON VIEW':'THIRD PERSON VIEW';
   if(avatar) avatar.visible=!firstPerson;
 }
+function toggleHud(force) {
+  if (!playing) return;
+  const shouldHide = typeof force === 'boolean' ? force : !gameScreen.classList.contains('hud-hidden');
+  gameScreen.classList.toggle('hud-hidden', shouldHide);
+  const button = document.getElementById('hudToggle');
+  button.setAttribute('aria-expanded', String(!shouldHide));
+  button.setAttribute('aria-label', shouldHide ? 'Show game interface' : 'Hide game interface');
+  button.innerHTML = shouldHide ? '☰ <span>UI</span>' : '× <span>Hide UI</span>';
+}
+
 function toggleView() {
   if(!playing)return;
   firstPerson=!firstPerson;
@@ -307,6 +317,8 @@ function setPlayingWorld(name) {
   objectiveText.textContent=data.objective;
   homeScreen.classList.add('hidden');
   gameScreen.classList.remove('hidden');
+  gameScreen.classList.add('hud-hidden');
+  toggleHud(true);
   helpPanel.classList.add('hidden');
   updateViewUI();
   updateLockNotice();
@@ -316,6 +328,7 @@ function backToHome() {
   playing=false;activeWorld=null;
   if(document.pointerLockElement===canvas)document.exitPointerLock();
   gameScreen.classList.add('hidden');
+  gameScreen.classList.remove('hud-hidden');
   homeScreen.classList.remove('hidden');
   helpPanel.classList.add('hidden');
   lockNotice.classList.remove('visible');
@@ -337,6 +350,7 @@ document.addEventListener('pointerlockchange',updateLockNotice);
 canvas.addEventListener('click',()=>{if(playing&&!pointerLocked)requestMouseLock();});
 document.getElementById('backHome').addEventListener('click',backToHome);
 document.getElementById('viewToggle').addEventListener('click',toggleView);
+document.getElementById('hudToggle').addEventListener('click',()=>toggleHud());
 document.getElementById('helpButton').addEventListener('click',()=>helpPanel.classList.toggle('hidden'));
 document.getElementById('closeHelp').addEventListener('click',()=>helpPanel.classList.add('hidden'));
 document.querySelectorAll('[data-world]').forEach(button=>button.addEventListener('click',()=>setPlayingWorld(button.dataset.world)));
@@ -355,7 +369,7 @@ document.addEventListener('keydown',event=>{
   if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(key))event.preventDefault();
   keys[key]=true;
   if(key==='v'&&!event.repeat)toggleView();
-  if(key==='h'&&!event.repeat&&playing)helpPanel.classList.toggle('hidden');
+  if(key==='h'&&!event.repeat&&playing)toggleHud();
 });
 document.addEventListener('keyup',event=>{keys[event.key.toLowerCase()]=false;});
 window.addEventListener('blur',()=>{for(const k of Object.keys(keys))keys[k]=false;for(const k of Object.keys(touchKeys))touchKeys[k]=false;});
