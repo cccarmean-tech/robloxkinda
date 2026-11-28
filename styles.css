@@ -198,3 +198,15 @@ kbd{font-family:inherit;font-size:9px;font-weight:900;border-radius:5px;padding:
 }
 #gameScreen.clean-mode .touch-controls{z-index:7}
 #gameScreen.clean-mode.hud-hidden .lock-notice{display:none!important}
+
+
+/* H toggles every in-game overlay off/on without affecting the 3D world. */
+#gameScreen.ui-hidden .game-topbar,
+#gameScreen.ui-hidden .game-hud,
+#gameScreen.ui-hidden .game-bottom,
+#gameScreen.ui-hidden .help-panel,
+#gameScreen.ui-hidden .lock-notice,
+#gameScreen.ui-hidden .touch-controls,
+#gameScreen.ui-hidden .hud-peek{
+  display:none!important;
+}
