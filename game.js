@@ -58,6 +58,7 @@ const touchKeys = Object.create(null);
 const player = { x: 0, y: 0, z: 8, vy: 0, grounded: true, yaw: 0, pitch: -0.08, speed: 8.2 };
 let avatar = null;
 let previewTime = 0;
+let obbyComplete = false;
 let lastFrame = performance.now();
 
 function showToast(message) {
@@ -172,7 +173,7 @@ function buildTown() {
 function buildObby() {
   scene.background.set(0x9bc8ed);
   scene.fog.color.set(0x9bc8ed);
-  addBox(0,-19,0,230,2,230,0x637a9f,true);
+  addBox(0,-19,0,230,2,230,0x637a9f,false);
   for (let i=0;i<7;i++) addCloud(-27+i*10, 9+(i%3)*4, -18-(i%2)*12, 1.35);
   const path = [
     [0,0,15,9,8,0xf4a36e],[0,1,4,7,7,0x86d9c1],
@@ -254,6 +255,7 @@ function makeAvatar() {
 }
 function buildWorld(name) {
   clearWorld();
+  obbyComplete = false;
   let spawn;
   if(name==='town') spawn=buildTown();
   else if(name==='obby') spawn=buildObby();
@@ -404,6 +406,11 @@ function updatePlayer(dt) {
     player.y=ground;player.vy=0;player.grounded=true;
   }else player.grounded=false;
   if(player.y < -23)respawn();
+  if(activeWorld==='obby'&&!obbyComplete&&Math.abs(player.x-2)<4.5&&Math.abs(player.z+51)<4.5&&player.y>=4.5){
+    obbyComplete=true;
+    objectiveText.textContent='You finished the obby!';
+    showToast('Cloudstep complete! Nice jumping.');
+  }
 
   if(avatar){
     avatar.position.set(player.x,player.y,player.z);
