@@ -172,3 +172,29 @@ kbd{font-family:inherit;font-size:9px;font-weight:900;border-radius:5px;padding:
   .hud-peek{top:10px;right:10px;padding:9px 11px}
   .game-screen.hud-hidden .lock-notice{bottom:145px;max-width:86vw}
 }
+
+
+/* CLEAN PLAY MODE: the world stays unobstructed; only the two essential buttons remain. */
+#gameScreen.clean-mode .game-topbar{
+  height:auto!important;min-height:0!important;padding:14px 16px!important;
+  background:none!important;pointer-events:none!important;gap:8px!important;
+}
+#gameScreen.clean-mode .world-label,
+#gameScreen.clean-mode #helpButton,
+#gameScreen.clean-mode #hudToggle,
+#gameScreen.clean-mode .game-hud,
+#gameScreen.clean-mode .game-bottom,
+#gameScreen.clean-mode .help-panel{
+  display:none!important;
+}
+#gameScreen.clean-mode .game-top-actions{margin-left:0!important;gap:8px!important}
+#gameScreen.clean-mode #backHome,
+#gameScreen.clean-mode #viewToggle{pointer-events:auto!important}
+#gameScreen.clean-mode .lock-notice{
+  top:auto!important;left:50%!important;bottom:14px!important;
+  transform:translateX(-50%)!important;padding:8px 12px!important;
+  font-size:10px!important;pointer-events:none!important;
+  background:#101a2bb8!important;border-color:#ffffff16!important;
+}
+#gameScreen.clean-mode .touch-controls{z-index:7}
+#gameScreen.clean-mode.hud-hidden .lock-notice{display:none!important}
