@@ -1,27 +1,153 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>robloxkinda.com</title>
-    <style>
-        body { font-family: sans-serif; text-align: center; padding-top: 50px; }
-        .download-btn {
-            padding: 15px 30px;
-            font-size: 20px;
-            background-color: #ff4500;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="robloxkinda — jump into little 3D worlds, explore, and play.">
+  <title>robloxkinda — play your way</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div id="worldCanvasWrap" aria-hidden="true"><canvas id="worldCanvas"></canvas></div>
 
-    <h1>Welcome to robloxkinda.com</h1>
-    <p>Click the button below to get your file.</p>
-    
-    <br><br>
-    
-    <a href="robloxkin" download class="download-btn">Download File</a>
+  <main id="homeScreen" class="screen home-screen">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="robloxkinda home">
+        <span class="brand-mark">rk</span>
+        <span>roblox<span class="brand-light">kinda</span></span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#discover">Discover</a>
+        <a class="nav-link" href="#about">About</a>
+      </nav>
+      <div class="top-actions">
+        <span class="online-dot"></span><span class="online-label">WORLD ONLINE</span>
+        <div class="profile-chip" title="Your player">P</div>
+      </div>
+    </header>
+
+    <section class="hero" id="discover">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="sparkle">✦</span> YOUR NEXT ADVENTURE STARTS HERE</div>
+        <h1>Little worlds.<br><span>Big adventures.</span></h1>
+        <p>Pick a world, jump in, and make it yours. Explore at your own pace in a place built for play.</p>
+        <a class="primary-button hero-button" href="#games">Explore games <span>↓</span></a>
+        <div class="hero-note"><span class="note-dot"></span> Three worlds ready to explore</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-block block-blue"></div><div class="hero-block block-yellow"></div>
+        <div class="hero-block block-pink"></div><div class="hero-block block-green"></div>
+        <div class="hero-star star-one">✦</div><div class="hero-star star-two">✧</div>
+        <div class="hero-caption">MAKE<br>YOUR<br>WORLD</div>
+      </div>
+    </section>
+
+    <section class="games-section" id="games">
+      <div class="section-heading">
+        <div><div class="eyebrow muted-eyebrow">THE PLAYGROUND</div><h2>Find your next world</h2></div>
+        <span class="game-count"><span class="count-dot"></span> 03 WORLDS</span>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter games">
+        <button class="filter-chip selected" data-filter="all">All worlds <span>3</span></button>
+        <button class="filter-chip" data-filter="adventure">Adventure</button>
+        <button class="filter-chip" data-filter="obby">Obby</button>
+        <button class="filter-chip" data-filter="chill">Chill</button>
+      </div>
+
+      <div class="game-grid">
+        <article class="game-card" data-category="chill">
+          <div class="game-thumb thumb-town">
+            <div class="thumb-sun"></div><div class="town-cloud cloud-a"></div><div class="town-cloud cloud-b"></div>
+            <div class="town-building building-a"></div><div class="town-building building-b"></div><div class="town-building building-c"></div>
+            <div class="thumb-road"></div><div class="thumb-player"></div>
+            <span class="thumb-tag">SOCIAL HANGOUT</span><span class="thumb-icon">🏙️</span>
+          </div>
+          <div class="card-content">
+            <div class="card-kicker">CHILL · EXPLORE</div><h3>Blocktown Hangout</h3>
+            <p>Wander around a colorful little city and find all its corners.</p>
+            <div class="card-bottom"><span class="player-count"><i></i> Ready to play</span><button class="play-button" data-world="town">Play <span>↗</span></button></div>
+          </div>
+        </article>
+
+        <article class="game-card" data-category="obby">
+          <div class="game-thumb thumb-obby">
+            <div class="obby-cloud cloud-a"></div><div class="obby-cloud cloud-b"></div>
+            <div class="obby-platform platform-a"></div><div class="obby-platform platform-b"></div><div class="obby-platform platform-c"></div><div class="obby-platform platform-d"></div>
+            <div class="obby-star">✦</div><div class="obby-flag">⚑</div>
+            <span class="thumb-tag">JUMP · CLIMB</span><span class="thumb-icon">☁️</span>
+          </div>
+          <div class="card-content">
+            <div class="card-kicker">OBBY · PARKOUR</div><h3>Cloudstep Obby</h3>
+            <p>Hop between floating platforms. Watch your step up in the clouds.</p>
+            <div class="card-bottom"><span class="player-count"><i></i> Ready to play</span><button class="play-button" data-world="obby">Play <span>↗</span></button></div>
+          </div>
+        </article>
+
+        <article class="game-card" data-category="adventure">
+          <div class="game-thumb thumb-cave">
+            <div class="cave-glow glow-a"></div><div class="cave-glow glow-b"></div>
+            <div class="crystal crystal-a"></div><div class="crystal crystal-b"></div><div class="crystal crystal-c"></div>
+            <div class="cave-rock rock-a"></div><div class="cave-rock rock-b"></div>
+            <span class="thumb-tag">DISCOVER · EXPLORE</span><span class="thumb-icon">💎</span>
+          </div>
+          <div class="card-content">
+            <div class="card-kicker">ADVENTURE · DISCOVERY</div><h3>Crystal Cove</h3>
+            <p>Explore a glowing cavern filled with giant crystals and hidden paths.</p>
+            <div class="card-bottom"><span class="player-count"><i></i> Ready to play</span><button class="play-button" data-world="cave">Play <span>↗</span></button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bottom-banner" id="about">
+      <div class="banner-symbol">rk<span>✦</span></div>
+      <div><div class="eyebrow muted-eyebrow">MADE FOR EXPLORERS</div><h2>Your world is waiting.</h2><p>More places to play. More little adventures to find.</p></div>
+      <a class="banner-link" href="#games">Choose a world <span>→</span></a>
+    </section>
+    <footer class="footer"><span>© 2026 robloxkinda · A little world of its own.</span><span>Built for fun <b>✦</b></span></footer>
+  </main>
+
+  <section id="gameScreen" class="game-screen hidden" aria-label="3D game">
+    <div class="game-topbar">
+      <button id="backHome" class="glass-button back-button"><span>←</span> Worlds</button>
+      <div class="world-label"><span class="world-live"></span><div><strong id="worldTitle">Blocktown Hangout</strong><small id="worldSubtitle">A little place to explore</small></div></div>
+      <div class="game-top-actions">
+        <button id="viewToggle" class="glass-button view-button"><span class="view-icon">◉</span><span id="viewLabel">Third person</span><kbd>V</kbd></button>
+        <button id="helpButton" class="glass-button help-button" aria-label="Show controls">?</button>
+      </div>
+    </div>
+
+    <div class="game-hud">
+      <div class="objective-card"><span class="objective-icon">✦</span><div><small>YOUR MISSION</small><strong id="objectiveText">Explore the neighborhood</strong></div></div>
+      <div class="view-hint" id="viewHint">THIRD PERSON VIEW</div>
+    </div>
+
+    <div class="game-bottom">
+      <div class="controls-card">
+        <div class="control-line"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move</span></div>
+        <div class="control-line"><kbd>SPACE</kbd><span>Jump</span><kbd>SHIFT</kbd><span>Sprint</span></div>
+        <div class="control-line"><kbd>V</kbd><span>Change view</span><kbd>ESC</kbd><span>Pause mouse</span></div>
+      </div>
+      <div class="mouse-card"><span class="mouse-icon">⌖</span><span>Click the world to<br><b>capture your mouse</b></span></div>
+    </div>
+
+    <div id="lockNotice" class="lock-notice"><span>⌖</span> Click the world to look around <small>· ESC releases mouse</small></div>
+    <div id="helpPanel" class="help-panel hidden">
+      <button id="closeHelp" aria-label="Close controls">×</button><h3>How to play</h3>
+      <p><kbd>W A S D</kbd> Move around</p><p><kbd>SPACE</kbd> Jump</p><p><kbd>SHIFT</kbd> Sprint</p><p><kbd>V</kbd> Switch camera view</p><p><kbd>ESC</kbd> Release your mouse</p><small>Click the 3D world to look around again.</small>
+    </div>
+
+    <div class="touch-controls" id="touchControls" aria-label="Touch movement controls">
+      <div class="touch-pad">
+        <button data-touch="forward">▲</button><div><button data-touch="left">◀</button><button data-touch="back">▼</button><button data-touch="right">▶</button></div>
+      </div>
+      <button class="touch-jump" data-touch="jump">JUMP</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="game.js"></script>
 </body>
 </html>
