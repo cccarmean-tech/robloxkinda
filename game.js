@@ -317,6 +317,7 @@ function setPlayingWorld(name) {
   objectiveText.textContent=data.objective;
   homeScreen.classList.add('hidden');
   gameScreen.classList.remove('hidden');
+  gameScreen.classList.add('clean-mode');
   gameScreen.classList.add('hud-hidden');
   toggleHud(true);
   helpPanel.classList.add('hidden');
@@ -328,6 +329,7 @@ function backToHome() {
   playing=false;activeWorld=null;
   if(document.pointerLockElement===canvas)document.exitPointerLock();
   gameScreen.classList.add('hidden');
+  gameScreen.classList.remove('clean-mode');
   gameScreen.classList.remove('hud-hidden');
   homeScreen.classList.remove('hidden');
   helpPanel.classList.add('hidden');
