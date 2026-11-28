@@ -157,3 +157,18 @@ kbd{font-family:inherit;font-size:9px;font-weight:900;border-radius:5px;padding:
 @media(max-width:900px){.home-screen{padding:0 28px 25px}.hero-art{right:-85px;opacity:.62}.hero-copy{max-width:490px}.game-grid{gap:12px}.game-thumb{height:150px}.card-content{padding:14px}.card-content h3{font-size:15px}}
 @media(max-width:650px){.home-screen{padding:0 18px 22px}.topbar{height:68px;gap:20px}.brand{font-size:17px}.brand-mark{width:31px;height:31px}.top-nav{gap:15px}.nav-link{font-size:11px}.online-label{display:none}.top-actions{gap:4px}.profile-chip{margin-left:5px}.hero{min-height:350px;padding:46px 0}.hero h1{font-size:48px;letter-spacing:-2.8px}.hero-copy>p{max-width:310px;font-size:12px}.hero-art{right:-186px;top:47px;transform:scale(.78);transform-origin:top right;opacity:.35}.section-heading h2{font-size:23px}.game-grid{grid-template-columns:1fr;gap:13px}.game-card{display:grid;grid-template-columns:38% 1fr;min-height:160px}.game-thumb{height:100%;min-height:160px}.card-content{padding:13px}.card-content p{min-height:0;font-size:10px}.card-bottom{margin-top:12px;padding-top:10px}.player-count{font-size:8px}.bottom-banner{padding:17px;gap:13px}.banner-symbol{width:40px;height:40px;flex-basis:40px}.bottom-banner h2{font-size:15px}.bottom-banner p{font-size:9px}.banner-link{font-size:9px}.footer{font-size:8px}.game-topbar{padding:0 13px;height:66px;gap:10px}.back-button{padding:9px;font-size:10px}.world-label{gap:7px}.world-label strong{font-size:10px}.world-label small{font-size:8px}.view-button{padding:9px;font-size:9px;gap:5px}.view-button kbd{display:none}.help-button{width:31px;height:31px}.game-hud{top:77px;left:12px;right:12px}.objective-card{padding:9px 10px;gap:8px}.objective-card strong{font-size:9px}.objective-card small{font-size:7px}.objective-icon{width:25px;height:25px}.view-hint{font-size:7px;padding:7px}.game-bottom{left:12px;right:12px;bottom:13px}.controls-card{padding:8px 9px}.control-line{gap:4px}.control-line span{font-size:8px;margin-right:4px}.control-line kbd{font-size:7px;padding:3px 4px;min-width:17px}.mouse-card{display:none}.lock-notice{max-width:90vw;white-space:normal;text-align:center;font-size:10px}.lock-notice small{display:block;margin-top:4px}.help-panel{right:12px;top:74px}.touch-controls{display:flex}.game-bottom{bottom:90px}}
 @media(min-width:651px) and (max-width:950px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-card:last-child{display:none}}
+
+
+/* Keep the 3D world clear: the full HUD can be tucked away with one small button. */
+.hud-peek{display:none;position:absolute;top:14px;right:16px;z-index:8;pointer-events:auto;align-items:center;gap:7px;padding:10px 13px;border-radius:999px;border:1px solid #ffffff35;background:#101a2bd9;color:#eff3ff;font-size:11px;font-weight:850;cursor:pointer;box-shadow:0 6px 20px #0004;backdrop-filter:blur(10px)}
+.hud-peek:hover{background:#293c60;border-color:#a8bcff88}
+.game-screen.hud-hidden .hud-peek{display:inline-flex}
+.game-screen.hud-hidden .game-topbar,
+.game-screen.hud-hidden .game-hud,
+.game-screen.hud-hidden .game-bottom,
+.game-screen.hud-hidden .help-panel{display:none!important}
+.game-screen.hud-hidden .lock-notice{top:auto;bottom:82px;transform:translateX(-50%);padding:9px 13px;font-size:10px;background:#101a2bd9}
+@media(max-width:650px){
+  .hud-peek{top:10px;right:10px;padding:9px 11px}
+  .game-screen.hud-hidden .lock-notice{bottom:145px;max-width:86vw}
+}
